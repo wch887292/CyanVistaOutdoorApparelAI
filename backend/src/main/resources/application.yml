@@ -1,0 +1,64 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: outdoor-textile-llm
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/outdoor_llm?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+# ===== Ollama 配置 =====
+ollama:
+  base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+  model-name: ${OLLAMA_MODEL_NAME:qwen2.5:14b}
+  timeout-seconds: 120
+  embedding-model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+
+# ===== Milvus 配置（生产向量库，仅 milvus profile 下启用） =====
+# 默认 MVP 使用 MySQL 进程内向量检索，无需 Milvus；生产环境加 --spring.profiles.active=milvus 启用
+milvus:
+  host: ${MILVUS_HOST:localhost}
+  port: ${MILVUS_PORT:19530}
+  username: ${MILVUS_USERNAME:}
+  password: ${MILVUS_PASSWORD:}
+  database: ${MILVUS_DATABASE:default}
+  collection-prefix: ${MILVUS_COLLECTION_PREFIX:outdoor_llm}
+
+# ===== 日志 =====
+logging:
+  level:
+    com.flyqy.outdoorllm: INFO
+    io.milvus: WARN
+  pattern:
+    console: "%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# ===== 项目署名与运行参数 =====
+app:
+  name: 户纺智芯大模型 OutdoorTextile-LLM
+  version: 1.0.0-MVP
+  company: 晋江市飞虹智科技企业管理有限公司
+  center: 飞扬企源研发中心
+  leader: 吴赐虹
+  # 文档上传根目录（Docker 中挂载到 /app/uploads）
+  upload-dir: ${UPLOAD_DIR:/app/uploads/documents}
+  # 向量维度（需与 embedding 模型一致，nomic-embed-text=768）
+  embedding-dimension: ${EMBEDDING_DIMENSION:768}
+  # ===== JWT 鉴权（MVP 内置单管理员） =====
+  jwt-secret: ${JWT_SECRET:please-change-this-secret-key-to-at-least-32-chars}
+  jwt-expires-minutes: ${JWT_EXPIRES_MINUTES:720}
+  admin-username: ${ADMIN_USERNAME:admin}
+  admin-password: ${ADMIN_PASSWORD:admin123}

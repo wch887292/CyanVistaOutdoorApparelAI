@@ -1,0 +1,161 @@
+# ============================================================
+# 户纺智芯大模型 OutdoorTextile-LLM V3.0 MVP
+# Docker Compose 一键部署
+# ============================================================
+# 最小运行（仅需 MySQL + Ollama，RAG 检索在进程内完成）：
+#   docker compose up -d
+#
+# 生产级向量库 Milvus（可选，显存/资源充足时启用）：
+#   docker compose --profile milvus up -d
+#
+# 环境变量（复制到 .env 修改）：
+#   DB_PASSWORD=your_mysql_password
+#   OLLAMA_MODEL_NAME=qwen2.5:7b      # 显存8G选7b，16G选14b
+# ============================================================
+
+version: '3.8'
+
+services:
+  # ---------- MySQL 8.0 ----------
+  mysql:
+    image: mysql:8.0
+    container_name: outdoor-llm-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root123}
+      MYSQL_DATABASE: outdoor_llm
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    networks:
+      - outdoor-llm-net
+
+  # ---------- Ollama (本地LLM推理) ----------
+  ollama:
+    image: ollama/ollama:latest
+    container_name: outdoor-llm-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - outdoor-llm-net
+
+  # ---------- 后端服务 ----------
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    container_name: outdoor-llm-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: mysql
+      DB_PASSWORD: ${DB_PASSWORD:-root123}
+      UPLOAD_DIR: /app/uploads
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL_NAME: ${OLLAMA_MODEL_NAME:-qwen2.5:7b}
+      OLLAMA_EMBEDDING_MODEL: nomic-embed-text
+      # 向量库模式：默认 MySQL 进程内检索；启用 milvus profile 时设为 milvus
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+      EMBEDDING_DIMENSION: ${EMBEDDING_DIMENSION:-768}
+      # JWT 鉴权（MVP 内置单管理员，生产请修改）
+      JWT_SECRET: ${JWT_SECRET:-please-change-this-secret-key-to-at-least-32-chars}
+      JWT_EXPIRES_MINUTES: ${JWT_EXPIRES_MINUTES:-720}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      MILVUS_HOST: milvus-standalone
+      MILVUS_PORT: 19530
+    depends_on:
+      - mysql
+      - ollama
+    volumes:
+      - upload_data:/app/uploads
+    networks:
+      - outdoor-llm-net
+
+  # ---------- 前端服务 ----------
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    container_name: outdoor-llm-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    networks:
+      - outdoor-llm-net
+
+  # ---------- Milvus 向量库（可选，--profile milvus 启用） ----------
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.14
+    container_name: outdoor-llm-etcd
+    restart: unless-stopped
+    profiles: ["milvus"]
+    environment:
+      ETCD_AUTO_COMPACTION_MODE: revision
+      ETCD_AUTO_COMPACTION_RETENTION: "1000"
+      ETCD_QUOTA_BACKEND_BYTES: "4294967296"
+      ETCD_SNAPSHOT_COUNT: "50000"
+    command: >
+      etcd -advertise-client-urls=http://127.0.0.1:2379
+      -listen-client-urls http://0.0.0.0:2379
+      --data-dir /etcd
+    volumes:
+      - etcd_data:/etcd
+    networks:
+      - outdoor-llm-net
+
+  minio:
+    image: minio/minio:latest
+    container_name: outdoor-llm-minio
+    restart: unless-stopped
+    profiles: ["milvus"]
+    command: minio server /minio_data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/minio_data
+    networks:
+      - outdoor-llm-net
+
+  milvus-standalone:
+    image: milvusdb/milvus:v2.4.4
+    container_name: outdoor-llm-milvus
+    restart: unless-stopped
+    profiles: ["milvus"]
+    command: ["milvus", "run", "standalone"]
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+    ports:
+      - "19530:19530"
+      - "9091:9091"
+    volumes:
+      - milvus_data:/var/lib/milvus
+    depends_on:
+      - etcd
+      - minio
+    networks:
+      - outdoor-llm-net
+
+volumes:
+  mysql_data:
+  etcd_data:
+  minio_data:
+  milvus_data:
+  ollama_data:
+  upload_data:
+
+networks:
+  outdoor-llm-net:
+    driver: bridge

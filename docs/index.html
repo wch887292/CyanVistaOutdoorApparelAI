@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>户纺智芯大模型 OutdoorTextile-LLM — 服饰户外行业垂直AI助手</title>
+  <meta name="description" content="服饰户外行业垂直AI大模型，支持面料性能查询、工艺标准检索、供应链分析。基于RAG知识库问答系统，采用SpringBoot+Vue3+Ollama技术栈。">
+  <meta name="keywords" content="服饰AI,户外用品,纺织行业,知识图谱,RAG问答,面料查询,工艺标准,供应链管理,AI助手">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: #333; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    header { text-align: center; padding: 3rem 0; color: white; }
+    header h1 { font-size: 3rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+    header p { font-size: 1.2rem; opacity: 0.9; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px; margin: 0.5rem; font-size: 0.9rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 3rem 0; }
+    .card { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+    .card-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; color: #667eea; }
+    .card p { color: #666; line-height: 1.6; }
+    .tech-stack { background: white; border-radius: 16px; padding: 2rem; margin: 2rem 0; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    .tech-stack h2 { color: #667eea; margin-bottom: 1rem; }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .tech-item { background: #f0f0f0; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.9rem; }
+    .actions { text-align: center; margin: 3rem 0; }
+    .btn { display: inline-block; padding: 1rem 2rem; border-radius: 30px; text-decoration: none; font-weight: 600; margin: 0.5rem; transition: all 0.3s; }
+    .btn-primary { background: #667eea; color: white; }
+    .btn-primary:hover { background: #5568d3; transform: scale(1.05); }
+    .btn-secondary { background: white; color: #667eea; border: 2px solid #667eea; }
+    .btn-secondary:hover { background: #667eea; color: white; }
+    footer { text-align: center; padding: 2rem; color: white; opacity: 0.8; }
+    footer a { color: white; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-brain"></i> 户纺智芯大模型</h1>
+      <p>OutdoorTextile-LLM — 服饰户外行业垂直AI问答系统</p>
+      <div>
+        <span class="badge"><i class="fas fa-code-branch"></i> v1.0.0-MVP</span>
+        <span class="badge"><i class="fas fa-star"></i> RAG 知识库</span>
+        <span class="badge"><i class="fas fa-shield-alt"></i> JWT 鉴权</span>
+        <span class="badge"><i class="fab fa-docker"></i> Docker 部署</span>
+      </div>
+    </header>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>行业问答</h3>
+        <p>基于服饰户外行业知识库的智能问答，支持面料性能、工艺标准、供应链、跨境合规等专业领域。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📚</div>
+        <h3>RAG 知识库</h3>
+        <p>Tika 文档解析 → Ollama 向量化 → MySQL/Milvus 向量检索，实现精准的检索增强生成。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>私有化部署</h3>
+        <p>Docker Compose 一键启动，支持本地 Ollama 模型部署，数据完全私有，安全可靠。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔐</div>
+        <h3>安全鉴权</h3>
+        <p>JWT Token 认证体系，支持多用户管理，预留多租户扩展能力，企业级安全保障。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>智能降级</h3>
+        <p>Ollama 不可用时自动降级为关键词检索，确保系统高可用，服务永不中断。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>行业术语</h3>
+        <p>内置服饰户外行业术语词典，AI回答时注入专业术语，提升回答准确性与专业性。</p>
+      </div>
+    </div>
+
+    <div class="tech-stack">
+      <h2><i class="fas fa-cogs"></i> 技术栈</h2>
+      <div class="tech-list">
+        <span class="tech-item"><i class="fab fa-java"></i> SpringBoot 3.2</span>
+        <span class="tech-item"><i class="fab fa-node-js"></i> Vue 3.4</span>
+        <span class="tech-item"><i class="fab fa-js"></i> TypeScript 5.4</span>
+        <span class="tech-item"><i class="fas fa-wind"></i> TailwindCSS 3.4</span>
+        <span class="tech-item"><i class="fab fa-docker"></i> Docker Compose</span>
+        <span class="tech-item"><i class="fas fa-database"></i> MySQL 8.0</span>
+        <span class="tech-item"><i class="fas fa-vector-square"></i> Milvus 2.4</span>
+        <span class="tech-item"><i class="fas fa-robot"></i> Ollama</span>
+        <span class="tech-item"><i class="fas fa-key"></i> JWT Auth</span>
+        <span class="tech-item"><i class="fab fa-github"></i> GitHub Actions</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="https://github.com/wch887292/CyanVistaOutdoorApparelAI" class="btn btn-primary">
+        <i class="fab fa-github"></i> 查看源码
+      </a>
+      <a href="https://github.com/wch887292/CyanVistaOutdoorApparelAI/blob/master/README.md" class="btn btn-secondary">
+        <i class="fas fa-book"></i> 阅读文档
+      </a>
+    </div>
+
+    <footer>
+      <p>晋江市飞虹智科技企业管理有限公司 · 飞扬企源研发中心 · 吴赐虹</p>
+      <p style="margin-top: 0.5rem; font-size: 0.9rem;">© 2026 OutdoorTextile-LLM. MIT License.</p>
+    </footer>
+  </div>
+</body>
+</html>
