@@ -2,7 +2,17 @@
 
 **服饰户外行业垂直AI大模型 V3.0 — RAG知识库问答系统 MVP**
 
+
 ---
+
+## 🌐 品牌与官网
+
+本仓库由 **晋江市飞虹智科技企业管理有限公司 · 飞扬企源研发中心** 维护。
+
+- 🏠 **官方网站**：[https://www.klai.top](https://www.klai.top) — 飞虹智 klAI · 泉州制造业 AI 服务商
+- 📦 **开源矩阵**：[https://www.klai.top/opensource.html](https://www.klai.top/opensource.html)
+
+
 
 ## 📋 项目简介
 
