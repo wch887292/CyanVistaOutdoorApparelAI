@@ -1,3 +1,5 @@
+> **English / 英文文档**：[README_EN.md](README_EN.md) · [FAQ (English)](FAQ_EN.md)
+
 # 户纺智芯大模型 OutdoorTextile-LLM
 
 **服饰户外行业垂直AI大模型 V3.0 — RAG知识库问答系统 MVP**
