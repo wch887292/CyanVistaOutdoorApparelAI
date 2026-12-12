@@ -6,9 +6,9 @@
 
 ## 🌐 Brand & Official Site
 
-Maintained by **Jinjiang Feihongzhi Technology Enterprise Management Co., Ltd. · Feiyang Qiyuan R&D Center**.
+Maintained by **Jinjiang Hongqizhi Information Consulting Studio · Feiyang R&D Center**.
 
-- 🏠 **Official site**: [https://www.klai.top](https://www.klai.top) — Feihongzhi klAI · Quanzhou manufacturing-AI service provider
+- 🏠 **Official site**: [https://www.klai.top](https://www.klai.top) — Hongqizhi klAI · Quanzhou manufacturing-AI service provider
 - 📦 **Open-source matrix**: [https://www.klai.top/opensource.html](https://www.klai.top/opensource.html)
 
 ## 📋 Introduction
@@ -28,8 +28,8 @@ Built on a mature open-source base model + RAG (Retrieval-Augmented Generation) 
 
 ### Attribution
 
-- **Company**: Jinjiang Feihongzhi Technology Enterprise Management Co., Ltd.
-- **Center**: Feiyang Qiyuan R&D Center
+- **Company**: Jinjiang Hongqizhi Information Consulting Studio
+- **Center**: Feiyang R&D Center
 - **Lead**: Wu Cihong
 
 ---
@@ -192,10 +192,10 @@ AI output from this system is for decision **reference only**. For important con
 
 ## 🤝 Community Support
 
-Stay tuned to Feihongzhi klAI for the latest open-source updates and tutorials.
+Stay tuned to Hongqizhi klAI for the latest open-source updates and tutorials.
 
-*Jinjiang Feihongzhi Technology Enterprise Management Co., Ltd. · Feiyang Qiyuan R&D Center · Lead: Wu Cihong*
+*Jinjiang Hongqizhi Information Consulting Studio · Feiyang R&D Center · Lead: Wu Cihong*
 
 ## 📄 License
 
-MIT License — Jinjiang Feihongzhi Technology Enterprise Management Co., Ltd. · Feiyang Qiyuan R&D Center
+MIT License — Jinjiang Hongqizhi Information Consulting Studio · Feiyang R&D Center
